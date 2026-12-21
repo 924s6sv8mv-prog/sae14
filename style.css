@@ -1,0 +1,300 @@
+a.bouton { /* cible les liens <a class="bouton"> (le point = une classe) */
+    display: inline-block; /* reste dans la ligne mais accepte largeur, hauteur et marges */
+    padding: 5px; /* espace à l'intérieur du lien, entre le texte et son bord */
+    text-decoration: none; /* enlève le soulignement par défaut des liens */
+}
+a.bouton::after{ /* ::after = crée un faux élément juste après le texte du lien (ici le trait) */
+  content: ""; /* obligatoire pour qu'un ::after s'affiche (ici il est vide) */
+  display: block; /* le trait passe sous le texte, sur sa propre ligne */
+  height: 4px; /* épaisseur du trait */
+  background: rgb(210, 179, 238); /* couleur de fond du trait (violet clair) */
+  border-radius: 4px; /* arrondit les coins */
+  margin-top: 5px; /* espace à l'extérieur, au-dessus du trait */
+  transform: scaleX(0); /* trait écrasé à 0 de largeur : invisible au départ */
+  transition: transform 0.5s; /* le changement de transform dure 0,5 s (effet fluide) */
+}
+a.bouton:hover::after { /* :hover = quand la souris est sur le lien */
+  transform: scaleX(1); /* le trait retrouve sa largeur normale : il apparaît */
+}
+a.bouton_1 { /* même principe que a.bouton, pour le menu de la page Books and Films */
+    display: inline-block;
+    padding: 5px;
+    text-decoration: none;
+}
+a.bouton_1::after{ 
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(to left,#c1e1ff,red,#c1e1ff); /* dégradé : to left = de la droite vers la gauche, puis les couleurs (même couleur au début et à la fin = boucle fluide) */
+  background-size: 200% 100%; /* le dégradé est 2 fois plus large que le trait : il y a de la place pour le faire défiler */
+  animation: slide 15s linear infinite; /* joue l'animation « slide » : durée 15 s, vitesse constante (linear), en boucle (infinite) */
+  border-radius: 4px;
+  margin-top: 5px;
+  transform: scaleX(0);
+  transition: transform 0.5s;
+}
+a.bouton_1:hover::after {
+  transform: scaleX(1);
+}
+
+a.bouton_2 { /* même principe, pour le menu de la page My town */
+    display: inline-block;
+    padding: 5px;
+    text-decoration: none;
+}
+a.bouton_2::after{ 
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(135deg,orange,turquoise,orange); /* 135deg = un angle : le dégradé part en diagonale */
+  background-size: 200% 100%; 
+  animation: slide 15s linear infinite;
+  border-radius: 4px;
+  margin-top: 5px;
+  transform: scaleX(0);
+  transition: transform 0.5s;
+}
+a.bouton_2:hover::after {
+  transform: scaleX(1);
+}
+nav{ /* cible la balise <nav> (le menu), sans point ni dièse = toutes les <nav> */
+  position: sticky; /*ne bouge pas pendant le defilement*/
+  top: 0px  ; /*a 0 px du haut de la fenetre*/
+  margin-left: -10px; /* valeur négative : tire le menu vers l'extérieur pour compenser la marge par défaut du body */
+  margin-right: -10px;
+  margin-top: -32px;
+  background-color: white;/*couelur de fond*/
+  padding: 20px; /*le probleme d'espace que l'on avait est resolu*/
+  z-index: 10; /*le menu passe devat le contenu*/
+
+}
+
+#aire_texte_b{ /* le dièse # cible l'élément qui a id="aire_texte_b" (le texte du livre) */
+  border-radius: 25px;
+  border: 4px solid white; /* bordure : épaisseur, style (solid = trait plein), couleur */
+  background-color:white;
+  font-size: 25px; /* taille du texte */
+  padding: 10px;
+  margin-left: 20px;
+  margin-top: 75px;
+  margin-bottom: 100px;
+  width: 700px; /* largeur fixe de la boîte */
+  height: auto; /* hauteur calculée automatiquement selon le contenu */
+  text-align: center; /* texte centré dans la boîte */
+}
+#aire_texte_f{ /* le texte de la série (id="aire_texte_f") */
+  border-radius: 25px;
+  border: 4px solid white;
+  background-color:white;
+  font-size: 25px;
+  padding: 10px;
+  margin-left: 600px; /* CORRIGE (commentaire) : ca pousse le texte vers la DROITE, pas vers la gauche */
+  /* ANCIEN : max-width: 700x;   <- faute de frappe, l'unite 'x' n'existe pas */
+  max-width: 700px; /* CORRIGE : il fallait 'px'. Largeur maximale : la boîte ne dépassera jamais 700px */
+  margin-top: auto; /* auto en vertical vaut 0 : cette ligne ne change rien */
+  width: 700px;
+  height: auto;
+  text-align: center;
+}
+ul { /* cible les listes à puces : ici la liste du menu */
+  display: flex; /* les <li> se placent côte à côte au lieu d'être empilés */
+  justify-content: center; /* centre les éléments horizontalement */
+  gap: 150px ; /* espace entre chaque élément */
+  list-style-type: none; /* enlève les puces */
+  padding: 0;
+  margin: 0 ; /*taille du menu*/
+}   
+ul a{ /* l'espace = « à l'intérieur de » : cible les liens <a> placés dans un <ul> */
+  color: black; /* couleur du texte */
+}
+
+#Center{ /* titre <h1> des pages CV, Interest et IUT */
+  font-family: "Poppins", sans-serif; /*police*/
+  font-weight: 700; /* épaisseur des lettres (700 = gras) */
+  text-align: center; /*au centre de la page*/
+  margin-top:-10px ;
+  margin-left: -15px;
+  margin-right: -15px;
+  font-size: 48px;
+  background: linear-gradient(to left,plum,rgb(185, 70, 185),pink,plum);
+  background-size: 200% 100%; 
+  animation: slide 15s linear infinite;
+  padding: 10px;
+}
+#Center_2{ /* titre <h1> de la page Books and Film */
+  font-family: "Poppins", sans-serif; /*police*/
+  font-weight: 700;
+  text-align: center; /*au centre de la page*/
+  margin-top:-10px ;
+  margin-left: -15px;
+  margin-right: -15px;
+  font-size: 48px;
+  background: linear-gradient(to left,#c1e1ff,red,#c1e1ff);
+  background-size: 200% 100%; 
+  animation: slide 15s linear infinite;
+  padding: 10px;
+}
+#Center_3{ /* titre <h1> de la page My town */
+  font-family: "Poppins", sans-serif; /*police*/
+  font-weight: 700;
+  text-align: center; /*au centre de la page*/
+  margin-top:-10px ;
+  margin-left: -15px;
+  margin-right: -15px;
+  font-size: 48px;
+  background: linear-gradient(135deg,orange,turquoise,orange);
+  background-size: 200% 200%;            /* plus grand en largeur ET en hauteur */
+  animation: diagonal 10s ease-in-out infinite alternate; /* ease-in-out = démarre et finit doucement ; alternate = fait l'aller puis le retour */
+  padding: 10px;
+
+}
+@keyframes slide { /* @keyframes décrit les étapes d'une animation, ici celle nommée « slide » */
+  from { background-position: 200% 50%; } /* départ : position du fond (horizontal, vertical) */
+  to   { background-position: 0% 50%; } /* arrivée : le fond a glissé vers la gauche */
+}
+
+video, audio{ /* la virgule applique la même règle aux deux balises */
+  display: block; /* devient un block qui peut avoir des marges */
+  margin: 0 auto; /* haut/bas = 0, gauche/droite = auto : l'élément est centré */
+  max-width: 100%; /* ne dépasse jamais la largeur de l'écran */
+  margin-top: 50px;
+  border-radius: 16px; /*sert a arrondir les bords*/
+}
+
+iframe{ /* balise qui affiche la vidéo YouTube intégrée */
+  display: block; /*devient un block qui peut avoir des marges*/
+  margin: 0 auto;
+  max-width: 100%;
+  margin-top: 50px;
+  border-radius: 36px;
+}
+#Gone{ /* l'image des 6 livres (id="Gone") */
+  float: right ; /* l'image va à droite et le texte passe autour */
+  margin: 75px 50px 100px 0px; /* haut / droite / bas / gauche */
+  border-radius: 12px;
+}
+#Casa{ /* l'image de la série (id="Casa") */
+  float: left;
+  margin: 30px 0px 0px 150px;  /* haut / droite / bas / gauche */
+  border-radius: 10px;
+
+}
+
+h2{ /* cible tous les titres <h2> de toutes les pages */
+  text-align: center;
+}
+
+.spotify_type{ /* la carte du lecteur audio (class="spotify_type", page My town) */
+  width: 400px;
+  height: 400px;
+  margin: 40px auto;
+  margin-top: 5px ;
+  padding: 0px;
+  background: rgb(228, 228, 228);
+  border-radius: 30px;
+  text-align: center;
+}
+
+.couverture{ /* l'image de couverture dans la carte */
+  width: 100%; /* % = prend toute la largeur de son parent (ici la carte) */
+  border-radius: 28px ;
+}
+
+.spotify_type audio{ /* cible les <audio> placés DANS .spotify_type */
+  width: 100%;
+  margin-top: -50px; /* valeur négative : remonte le lecteur pour qu'il chevauche le bas de l'image */
+}
+
+#Livres_descr { /* le titre et le texte des pages Gone1 à Gone6 */
+  
+  border-radius: 25px;
+  background: white;
+  font-size: 23px;
+  padding: 10px;
+  width: auto; /* auto = largeur calculée par le navigateur */
+  height: auto;
+  text-align: center;
+  margin: 10px 400px 10px 400px;
+}
+#body1 { /* le <body> de la page Books and Films : fond animé */
+  background: linear-gradient(to left,#c1e1ff,red,#c1e1ff);
+  background-size: 200% 100%; 
+  animation: slide 15s linear infinite;
+
+}
+#body2{ /* le <body> de la page My town */
+  background: linear-gradient(135deg,orange,turquoise,orange);
+  background-size: 200% 200%;            /* plus grand en largeur ET en hauteur */
+  animation: diagonal 10s ease-in-out infinite alternate;
+}
+#body3{ /* le fond des pages Gone1 à Gone6 */
+  /* ANCIEN (INVALIDE) : on ne peut pas melanger un angle (135deg) et 'to left' dans un meme degrade
+     background: linear-gradient(135deg, to left,plum,rgb(128, 14, 128),pink,plum); */
+  background: linear-gradient(135deg, plum, rgb(128, 14, 128), pink, plum); /* CORRIGE : un seul sens (l'angle) */
+  background-size: 200% 200%;            /* plus grand en largeur ET en hauteur */
+  animation: diagonal 10s ease-in-out infinite alternate;
+  width: auto;
+  /* ANCIEN : height: 570px;   <- hauteur fixe, le contenu deborde si le texte est plus long */
+  min-height: 570px; /* CORRIGE : hauteur MINIMALE, la boite grandit avec son contenu */
+  margin-top: 50px;
+  margin-left: -15px;
+  margin-right: -15px;
+}
+@keyframes diagonal { /* étapes de l'animation « diagonal » */
+  from { background-position: 100% 100%;  }       /* CORRIGE (commentaire) : depart = en bas a droite */
+  to   { background-position: 0% 0%; }   /* CORRIGE (commentaire) : arrivee = en haut a gauche */
+}
+#brr{ /* le titre « Series » de la page Books and Films */
+  margin-bottom: 50px;
+  font-size: 50px;
+  font-family:"Caprasimo","Cooper Black", Georgia, serif; /*police*/ /* liste de secours : si la 1re police manque, le navigateur essaie la suivante */
+}
+#brr2{ /* le titre « Book » de la même page */
+  font-size: 50px;
+  font-family:"Caprasimo","Cooper Black", Georgia, serif; /*police*/
+}
+html { /* cible la page entière */
+  scroll-behavior: smooth; /* défilement fluide, par exemple en cliquant sur « Back to top » */
+}
+
+.grille { /* le conteneur <main class="grille"> de la page CV */
+  display: grid; /* active la grille : les enfants se rangent en lignes et en colonnes */
+  grid-template-columns: 1fr 1fr;   /* 2 colonnes de même largeur (fr = fraction de l'espace libre) */
+  gap: 40px;                        /* espace entre les cartes */
+  max-width: 1200px;
+  margin: 40px auto;                /* centré */
+  padding: 0 20px;
+}
+
+.titre { /* les titres <h2> des cartes du CV */
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  text-align: center;
+  font-size: 28px;
+  background: linear-gradient(to left, plum, rgb(185, 70, 185), pink, plum);
+  background-size: 200% 100%;
+  animation: slide 15s linear infinite;
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 16px;
+  /* ANCIEN : margin: 10 0 10px;   <- '10' sans unite est invalide (seul 0 peut s'ecrire sans unite) */
+  margin: 10px 0 10px; /* CORRIGE */
+}
+
+.texte { /* les paragraphes des cartes du CV */
+  border: 4px solid transparent; /* bordure transparente : elle laisse voir le dégradé placé dessous */
+  border-radius: 25px;
+  background: /* deux fonds superposés, séparés par une virgule : */
+    linear-gradient(white, white) padding-box, /* 1) un fond blanc limité à l'intérieur de la boîte */
+    linear-gradient(135deg, purple, pink, purple) border-box; /* 2) un dégradé qui va jusque sous la bordure : c'est lui qu'on voit sur le contour */
+  font-size: 23px;
+  padding: 10px;
+  text-align:left; /* CORRIGE (a adapter : left, center, right ou justify) */
+  margin: 10px; /* CORRIGE */
+}
+
+/* ANCIEN (INVALIDE) : « margin » sans valeur ni deux-points. Aucune page n'utilise #lol.
+#lol{
+  margin
+}
+*/
